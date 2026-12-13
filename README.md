@@ -1,3 +1,7 @@
+If you want my advice, I wouldn't use this. All I wanted was 
+to not dust off the Windows partition.
+
+
 # Chiaki TV
 
 Android TV port of [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng) — free and open-source

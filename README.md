@@ -201,8 +201,9 @@ the console to record its account and exclude it automatically from the picker.
 
 ## Building
 
-All building happens in Docker — the Android NDK and aapt2 are x86_64-only, so on ARM hosts
-the image runs under qemu emulation (slow but correct). Full details in [AGENTS.md](AGENTS.md).
+Builds run in Docker. The Android NDK and aapt2 are x86_64-only, so ARM hosts use qemu
+emulation (slow but correct); GitHub Actions builds on an x86_64 Linux runner without emulation
+and publishes the debug APK as an artifact. Full local build details are in [AGENTS.md](AGENTS.md).
 
 ```powershell
 # one-time: fetch the chiaki-ng submodule (C core + JNI)
@@ -212,7 +213,7 @@ git -C external/chiaki-ng submodule update --init third-party/nanopb third-party
 # one-time: fetch the opus submodule (mic audio encoder)
 git submodule update --init native/third-party/opus
 
-# one-time: build the Linux build image
+# build the Linux build image (downloads its pinned protoc and Android command-line tools)
 docker build --platform linux/amd64 -f docker/Dockerfile.build -t chiaki-tv-build-amd64 docker/
 
 # build the APK (build.ps1 keeps a persistent container with the Gradle daemon and cache;

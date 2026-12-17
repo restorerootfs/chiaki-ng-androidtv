@@ -68,6 +68,9 @@ docker run --rm --platform linux/amd64 -v "${PWD}:/src" -v "${PWD}/.docker-cache
 APK output: `app/build/outputs/apk/debug/app-debug.apk` or `app/build/outputs/apk/release/app-release.apk`
 (arm64-v8a; add ABIs with `-Pabis=arm64-v8a,armeabi-v7a`).
 Use `build.ps1 -Local` for a configured Windows x64 host; do not run host Gradle on Windows ARM64.
+GitHub Actions uses an `ubuntu-22.04` Linux runner to build the same Docker image and publish
+`app-debug.apk` without emulation. The Dockerfile downloads pinned protoc and Android command-line
+tools itself, so no ignored `docker/cache/` files need to be prepared.
 
 ## Architecture rules
 
